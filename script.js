@@ -632,3 +632,52 @@ if (reauthInput) {
         if (e.key === 'Enter') handleReauth();
     });
 }
+// ============================================================
+// NEW FEATURE: EXPORT PASSWORDS AS NORMAL TEXT (.TXT)
+// ============================================================
+
+function exportData() {
+    if (!entries.length) {
+        toast('NO PASSWORDS TO EXPORT', 'error');
+        return;
+    }
+
+    if (!sessionKey) {
+        toast('PLEASE UNLOCK YOUR VAULT', 'error');
+        return;
+    }
+
+    let text = 'PASSWORD CIPHER - PASSWORD LIST\n';
+    text += '====================================\n\n';
+
+    entries.forEach((entry, index) => {
+        const password = decrypt(entry.encPwd, sessionKey);
+
+        text += `${index + 1}. ${entry.site}\n`;
+        text += `Username: ${entry.username}\n`;
+        text += `Password: ${password}\n`;
+        text += `Category: ${entry.category}\n`;
+        text += `URL: ${entry.url || 'N/A'}\n`;
+        text += `Notes: ${entry.notes || 'N/A'}\n`;
+        text += '------------------------------------\n\n';
+    });
+
+    const blob = new Blob([text], {
+        type: 'text/plain;charset=utf-8'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'Password-Cipher-Passwords.txt';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    toast('PASSWORDS EXPORTED AS TXT', 'success');
+}
+
