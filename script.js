@@ -6,13 +6,13 @@ function exportData() {
     }
 
     if (!sessionKey) {
-        toast('UNLOCK THE VAULT BEFORE EXPORTING', 'error');
+        toast('PLEASE UNLOCK YOUR VAULT', 'error');
         return;
     }
 
-    // Create normal text content
+    // Convert password entries into normal readable text
     let text = 'PASSWORD CIPHER - PASSWORD LIST\n';
-    text += '==================================\n';
+    text += '====================================\n\n';
     text += `Exported: ${new Date().toLocaleString()}\n\n`;
 
     entries.forEach((entry, index) => {
@@ -24,25 +24,25 @@ function exportData() {
         text += `Category: ${entry.category || 'N/A'}\n`;
         text += `URL: ${entry.url || 'N/A'}\n`;
         text += `Notes: ${entry.notes || 'N/A'}\n`;
-        text += '----------------------------------\n\n';
+        text += '------------------------------------\n\n';
     });
 
-    // Create TXT file
+    // Download as TXT file
     const blob = new Blob([text], {
         type: 'text/plain;charset=utf-8'
     });
 
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const link = document.createElement('a');
 
-    a.href = url;
-    a.download = `password-cipher-export-${Date.now()}.txt`;
+    link.href = url;
+    link.download = 'Password-Cipher-Passwords.txt';
 
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-    toast('PASSWORDS EXPORTED AS TEXT FILE', 'success');
+    toast('PASSWORDS EXPORTED AS TXT', 'success');
 }
