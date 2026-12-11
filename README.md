@@ -84,5 +84,5 @@ password-cipher/
 
 ### Live Demo
 
-https://abisha71.github.io/Password-Cipher/
+https://passwordcipher.vercel.app/
 
